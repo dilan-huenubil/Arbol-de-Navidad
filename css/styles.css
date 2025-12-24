@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #000000;
+    font-family: Arial, sans-serif;
+}
+
+canvas {
+    display: block;
+}
+
+@keyframes christmasGlow {
+
+    0%,
+    100% {
+        color: #ffffff;
+        text-shadow: 0 0 5px #fff, 0 0 20px #ffd700;
+    }
+
+    50% {
+        color: #ffcccc;
+        text-shadow: 0 0 5px #fff, 0 0 20px #ff0000;
+    }
+}
+
+#info {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 32px;
+    pointer-events: none;
+    z-index: 100;
+    font-weight: bold;
+    animation: christmasGlow 3s linear infinite;
+    width: 100%;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+#controls {
+    position: absolute;
+    top: 50%;
+    left: 30px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 15px;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+button {
+    background: linear-gradient(135deg, #2d5016 0%, #1a3d0f 100%);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    text-align: left;
+    min-width: 140px;
+    display: flex;
+    justify-content: space-between;
+}
+
+button:hover {
+    transform: translateX(5px);
+    background: linear-gradient(135deg, #3d6b1f 0%, #2a5016 100%);
+}
+
+button:active {
+    transform: translateX(2px);
+}
+
+button.fixed-mode {
+    background: linear-gradient(135deg, #8b0000 0%, #500000 100%);
+}
+
+@media (max-width: 1024px) {
+    #info {
+        top: 15px;
+        font-size: 22px;
+    }
+
+    #controls {
+        top: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 20px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 90%;
+        padding: 10px;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    button {
+        padding: 10px 12px;
+        font-size: 12px;
+        min-width: auto;
+        /* Dos botones por fila para que ninguno quede solo ocupando todo el ancho */
+        flex: 1 1 calc(50% - 12px);
+        max-width: calc(50% - 12px);
+        text-align: center;
+        justify-content: center;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+    }
+}
